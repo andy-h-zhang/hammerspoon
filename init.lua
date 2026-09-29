@@ -87,6 +87,26 @@ end
 local hyper = hs.hotkey.modal.new({}, nil)
 hs.hotkey.bind({}, "F18", function() hyper:enter() end, function() hyper:exit() end)
 
+-- Some BLE keyboards (e.g. Lofree Flow84) report Apple's own vendor/product IDs,
+-- which Karabiner passes through unmodified — its right_option→F18 remap never
+-- fires. Treat a raw right-option press as Hyper too. Global to avoid GC.
+rightOptTap = hs.eventtap.new({hs.eventtap.event.types.flagsChanged}, function(e)
+  if e:getKeyCode() == hs.keycodes.map.rightalt then
+    if e:getFlags().alt then hyper:enter() else hyper:exit() end
+  end
+  return false
+end)
+rightOptTap:start()
+
+-- Keys pressed while right-option-as-Hyper is held carry the alt flag,
+-- so every hyper binding is registered with and without alt.
+local function hyperBind(mods, key, fn)
+  hyper:bind(mods, key, fn)
+  local withAlt = {"alt"}
+  for _, m in ipairs(mods) do table.insert(withAlt, m) end
+  hyper:bind(withAlt, key, fn)
+end
+
 -- Triggers the macOS system Quick Note shortcut (Fn+Q)
 local function openQuickNote()
   hs.eventtap.keyStroke({"fn"}, "q")
@@ -112,7 +132,7 @@ local hyperKeys = {
   ["/"] = function()
     hs.osascript.applescript([[
       tell application "Finder"
-        make new Finder window to home
+        make new Finder window to folder "Downloads" of home
         activate
       end tell
     ]])
@@ -124,7 +144,7 @@ local hyperKeys = {
 }
 
 for key, fn in pairs(hyperKeys) do
-  hyper:bind({}, key, fn)
+  hyperBind({}, key, fn)
 end
 
 
@@ -139,7 +159,7 @@ local hyperShiftKeys = {
 }
 
 for key, fn in pairs(hyperShiftKeys) do
-  hyper:bind({"shift"}, key, fn)
+  hyperBind({"shift"}, key, fn)
 end
 
 local function clean(s)
@@ -158,13 +178,13 @@ local function saveSelection()
     hs.alert.show("Clipped")
   end)
 end
-hyper:bind({"shift"}, "q", saveSelection)
+hyperBind({"shift"}, "q", saveSelection)
 
-hyper:bind({"shift"}, "v", function()
+hyperBind({"shift"}, "v", function()
   hs.eventtap.keyStrokes(hs.pasteboard.getContents() or "")
 end)
 
-hyper:bind({"shift"}, "r", function()
+hyperBind({"shift"}, "r", function()
   hs.execute("open -a 'Visual Studio Code' ~/.hammerspoon/init.lua")
 end)
 

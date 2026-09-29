@@ -10,7 +10,7 @@ Hammerspoon also supports **Spoons** — prepackaged, distributable plugins (dir
 
 ## Purpose of init.lua
 
-The config is built around a **Hyper key**: Karabiner-Elements maps a physical key to `F18`, and `init.lua` turns `F18` into a modal modifier (`hs.hotkey.modal`). Holding Hyper and pressing another key fires a binding. The file provides:
+The config is built around a **Hyper key**: Karabiner-Elements maps a physical key (right option) to `F18`, and `init.lua` turns `F18` into a modal modifier (`hs.hotkey.modal`). Holding Hyper and pressing another key fires a binding. Because some BLE keyboards (e.g. the Lofree Flow84) report Apple's own vendor/product IDs and Karabiner passes their events through unremapped, `init.lua` also treats a **raw right-option press** as Hyper via a `flagsChanged` eventtap; every hyper binding is therefore registered both with and without the `alt` flag (see `hyperBind`) — always use `hyperBind`, not `hyper:bind`, when adding bindings. The file provides:
 
 1. **App toggles** — `toggleApp(name)` focuses an app, or hides it if it's already frontmost. `toggleViaOpen(name)` is a variant that cold-launches via `open` for apps that misbehave with `launchOrFocus` (e.g. unsigned apps like Kizaki).
 2. **Quick-note capture** — helpers that grab the frontmost browser tab's URL/title (`currentPage`, via AppleScript against Safari/Chrome/Arc/Brave/Edge) or the current text selection, and append them as a timestamped line to a note named "Quick Notes" in Apple Notes (`quickNote`, direct AppleScript; creates the note if it doesn't exist). Hyper+`d` triggers the macOS system Quick Note shortcut (Fn+Q).
@@ -45,7 +45,7 @@ All bindings are Hyper (F18) + key unless marked Shift.
 
 | Key | Action |
 |-----|--------|
-| `/` | Open a new Finder window (home folder) |
+| `/` | Open a new Finder window in Downloads |
 | `q` | Save current browser page (title + URL) to Quick Notes |
 | `Shift+q` | Save current text selection (+ page URL) to Quick Notes |
 | `d` | Trigger the macOS system Quick Note (sends Fn+Q) |
