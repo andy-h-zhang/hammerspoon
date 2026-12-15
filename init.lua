@@ -13,7 +13,7 @@ local function toggleApp(name)
   end
 end
 
--- Like toggleApp, but cold-launches via `open` (for unsigned apps like Kizaki)
+-- Like toggleApp, but cold-launches via `open` (for unsigned apps like Scarlet)
 local function toggleViaOpen(name)
   return function()
     local front = hs.application.frontmostApplication()
@@ -85,6 +85,9 @@ end
 -- Hyper (F18 from Karabiner)
 -------------------------------------------------------------------
 local hyper = hs.hotkey.modal.new({}, nil)
+-- Voice harness (~/Local/Projects/andarvis): Hyper + Right Shift toggles voice mode.
+-- Must come before any hyper bindings so they can cancel the chord.
+require("voiceharness").attachHyper(hyper)
 hs.hotkey.bind({}, "F18", function() hyper:enter() end, function() hyper:exit() end)
 
 -- Some BLE keyboards (e.g. Lofree Flow84) report Apple's own vendor/product IDs,
@@ -124,7 +127,7 @@ local hyperKeys = {
   ["9"] = toggleApp("Ghostty"),
   k = toggleApp("KVoice"),
   s = toggleApp("Slack"),
-  [";"] = toggleViaOpen("Kizaki"),
+  [";"] = toggleViaOpen("Scarlet"),
   m = toggleApp("Hermes"),
   v = toggleApp("Visual Studio Code"),
   [","] = toggleApp("Claude"),

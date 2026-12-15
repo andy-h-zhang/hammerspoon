@@ -12,7 +12,7 @@ Hammerspoon also supports **Spoons** — prepackaged, distributable plugins (dir
 
 The config is built around a **Hyper key**: Karabiner-Elements maps a physical key (right option) to `F18`, and `init.lua` turns `F18` into a modal modifier (`hs.hotkey.modal`). Holding Hyper and pressing another key fires a binding. Because some BLE keyboards (e.g. the Lofree Flow84) report Apple's own vendor/product IDs and Karabiner passes their events through unremapped, `init.lua` also treats a **raw right-option press** as Hyper via a `flagsChanged` eventtap; every hyper binding is therefore registered both with and without the `alt` flag (see `hyperBind`) — always use `hyperBind`, not `hyper:bind`, when adding bindings. The file provides:
 
-1. **App toggles** — `toggleApp(name)` focuses an app, or hides it if it's already frontmost. `toggleViaOpen(name)` is a variant that cold-launches via `open` for apps that misbehave with `launchOrFocus` (e.g. unsigned apps like Kizaki).
+1. **App toggles** — `toggleApp(name)` focuses an app, or hides it if it's already frontmost. `toggleViaOpen(name)` is a variant that cold-launches via `open` for apps that misbehave with `launchOrFocus` (e.g. unsigned apps like Scarlet).
 2. **Quick-note capture** — helpers that grab the frontmost browser tab's URL/title (`currentPage`, via AppleScript against Safari/Chrome/Arc/Brave/Edge) or the current text selection, and append them as a timestamped line to a note named "Quick Notes" in Apple Notes (`quickNote`, direct AppleScript; creates the note if it doesn't exist). Hyper+`d` triggers the macOS system Quick Note shortcut (Fn+Q).
 3. **Utility bindings** — paste-as-keystrokes (defeats paste-blocking fields), open the home folder, reload the config, open this config in an editor.
 
@@ -35,7 +35,7 @@ All bindings are Hyper (F18) + key unless marked Shift.
 | `9` | Ghostty |
 | `k` | KVoice |
 | `s` | Slack |
-| `;` | Kizaki (via `toggleViaOpen`) |
+| `;` | Scarlet (via `toggleViaOpen`) |
 | `m` | Hermes Agent |
 | `v` | Visual Studio Code |
 | `,` | Claude |
